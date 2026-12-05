@@ -33,3 +33,13 @@ The demo runs without an API key. See the [project guide](mcp-rag-assistant/READ
 
 - <code>basic mcp ai agent/</code> — a basic agent connected to two servers
 - <code>mcp-rag-assistant/</code> — document RAG assistant, MCP server, tests and evaluation tools
+
+## Additional ML experiments
+
+| Project | Evaluation |
+| --- | --- |
+| [Invoice reader](invoice-reader/README.md) | Field extraction, arithmetic checks, human-review rates and silent errors on synthetic invoices. |
+| [LoRA ticket classifier](lora-ticket-classifier/README.md) | Compare supervised adapters, prompting and a TF-IDF baseline on support-ticket labels. |
+| [Compression study](compression-study/README.md) | Compare model size, inference latency and accuracy across compression techniques. |
+
+Each directory has an independent environment and test suite. Install its dependencies, then run `python -m pytest -q` from that project directory. CPU verification covered 12 basic-agent tests, 57 RAG tests, 29 invoice tests, 12 compression tests and 12 ticket-classifier tests. Hosted-provider tests use local fixtures. The GPU experiments have separate hardware requirements described in their guides.
