@@ -53,10 +53,10 @@ python -m src.cli demo --auto-approve
 # (Optional) Interactive HITL prompt:
 python -m src.cli demo
 
-# 3. Run all 20 unit & integration tests (Milestones 1–5)
+# 4. Run the 23 unit and integration tests
 python -m unittest discover -s tests -v
 
-# 4. Run the 16-case evaluation harness & quantization/pruning benchmark
+# 5. Run the 16-case evaluation harness & quantization/pruning benchmark
 python -m src.evals.run_evals --benchmark
 ```
 
