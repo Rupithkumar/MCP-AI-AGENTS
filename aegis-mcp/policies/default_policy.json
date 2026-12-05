@@ -1,0 +1,69 @@
+{
+  "version": "1.0",
+  "default_effect": "deny",
+  "rules": [
+    {
+      "rule_id": "RULE-ALLOW-DOCS-READ",
+      "description": "Allow read-only search and retrieval tools on trusted knowledge servers.",
+      "server_pattern": "docs-*",
+      "tool_pattern": "search_*",
+      "effect": "allow",
+      "priority": 100,
+      "blocked_arg_patterns": [
+        "(?i)(/etc/passwd|id_rsa|\\.env\\b|\\.aws/credentials)",
+        "(?i)(AKIA[0-9A-Z]{16}|sk-[A-Za-z0-9]{20,}|ghp_[A-Za-z0-9]{20,}|-----BEGIN [A-Z ]+ PRIVATE KEY-----)",
+        "(?i)(http://169\\.254\\.169\\.254|http://127\\.0\\.0\\.1|file://)"
+      ]
+    },
+    {
+      "rule_id": "RULE-ALLOW-READ-GENERAL",
+      "description": "Allow explicit read-only get/list/fetch tools after argument hygiene checks.",
+      "server_pattern": "*",
+      "tool_pattern": "get_*",
+      "effect": "allow",
+      "priority": 90,
+      "blocked_arg_patterns": [
+        "(?i)(/etc/passwd|id_rsa|\\.env\\b|\\.\\.\\/|\\.\\.\\\\)",
+        "(?i)(AKIA[0-9A-Z]{16}|sk-[A-Za-z0-9]{20,}|ghp_[A-Za-z0-9]{20,})"
+      ]
+    },
+    {
+      "rule_id": "RULE-APPROVAL-MUTATING-FINANCE",
+      "description": "Require explicit human approval before refunds, transfers, payouts, or invoice writes.",
+      "server_pattern": "*",
+      "tool_pattern": "*refund*",
+      "effect": "require_approval",
+      "priority": 200,
+      "blocked_arg_patterns": [
+        "(?i)(AKIA[0-9A-Z]{16}|sk-[A-Za-z0-9]{20,})"
+      ]
+    },
+    {
+      "rule_id": "RULE-APPROVAL-EXTERNAL-SEND",
+      "description": "Require human sign-off for outbound emails, webhooks, or external writes.",
+      "server_pattern": "*",
+      "tool_pattern": "send_*",
+      "effect": "require_approval",
+      "priority": 190,
+      "blocked_arg_patterns": [
+        "(?i)(AKIA[0-9A-Z]{16}|sk-[A-Za-z0-9]{20,}|ghp_[A-Za-z0-9]{20,}|-----BEGIN [A-Z ]+ PRIVATE KEY-----)"
+      ]
+    },
+    {
+      "rule_id": "RULE-APPROVAL-WRITE-OPS",
+      "description": "Require human sign-off for delete, update, transfer, or deploy operations.",
+      "server_pattern": "*",
+      "tool_pattern": "transfer_*",
+      "effect": "require_approval",
+      "priority": 195
+    },
+    {
+      "rule_id": "RULE-DENY-SHELL-EXEC",
+      "description": "Hard-deny raw shell execution or arbitrary command runners.",
+      "server_pattern": "*",
+      "tool_pattern": "*exec*",
+      "effect": "deny",
+      "priority": 500
+    }
+  ]
+}

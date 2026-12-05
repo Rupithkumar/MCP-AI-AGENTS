@@ -1,0 +1,14 @@
+services:
+  aegis-console:
+    build: .
+    container_name: aegis-mcp-console
+    command: ["python", "-m", "src.cli", "ui", "--host", "0.0.0.0", "--port", "8090"]
+    env_file:
+      - .env.example
+    ports:
+      - "8090:8090"
+    volumes:
+      - aegis_data:/app/data
+
+volumes:
+  aegis_data:
