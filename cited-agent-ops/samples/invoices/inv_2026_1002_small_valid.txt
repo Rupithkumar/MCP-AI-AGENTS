@@ -1,0 +1,13 @@
+Invoice Number: INV-2026-1002
+Vendor: Northwind Office Supplies
+Invoice Date: 2026-11-18
+Due Date: 2026-12-18
+Currency: USD
+
+Line Items:
+- Thermal Shipping Labels (Pack) | qty=3 | unit_price=15.00 | amount=45.00
+
+Subtotal: $45.00
+Tax Rate: 0%
+Tax: $0.00
+Total: $45.00

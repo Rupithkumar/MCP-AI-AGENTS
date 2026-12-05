@@ -1,0 +1,45 @@
+services:
+  ops-ui:
+    build: .
+    container_name: cited-ops-ui
+    command: ["python", "-m", "src.cli", "ui", "--host", "0.0.0.0", "--port", "8080"]
+    env_file:
+      - .env.example
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./samples:/app/samples:ro
+      - ops_data:/app/data
+
+  mcp-rag-server:
+    build: .
+    container_name: cited-ops-mcp-rag
+    command: ["python", "-m", "src.mcp_servers.rag_server", "--transport", "http", "--host", "0.0.0.0", "--port", "8081"]
+    env_file:
+      - .env.example
+    environment:
+      MCP_HOST: "0.0.0.0"
+      MCP_RAG_PORT: "8081"
+    ports:
+      - "8081:8081"
+    volumes:
+      - ./samples:/app/samples:ro
+      - ops_data:/app/data
+
+  mcp-doc-server:
+    build: .
+    container_name: cited-ops-mcp-doc
+    command: ["python", "-m", "src.mcp_servers.doc_server", "--transport", "http", "--host", "0.0.0.0", "--port", "8082"]
+    env_file:
+      - .env.example
+    environment:
+      MCP_HOST: "0.0.0.0"
+      MCP_DOC_PORT: "8082"
+    ports:
+      - "8082:8082"
+    volumes:
+      - ./samples:/app/samples:ro
+      - ops_data:/app/data
+
+volumes:
+  ops_data:

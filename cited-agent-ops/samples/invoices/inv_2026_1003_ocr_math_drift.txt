@@ -1,0 +1,14 @@
+Invoice Number: INV-2026-1003
+Vendor: Vertex Observability Inc
+Invoice Date: 2026-11-22
+Due Date: 2026-12-22
+Currency: USD
+
+Line Items:
+- Trace Ingestion Tier (TB) | qty=4 | unit_price=75.00 | amount=300.00
+- On-Call Alerting Add-On | qty=1 | unit_price=60.00 | amount=60.00
+
+Subtotal: $350.00
+Tax Rate: 10%
+Tax: $36.00
+Total: $399.00

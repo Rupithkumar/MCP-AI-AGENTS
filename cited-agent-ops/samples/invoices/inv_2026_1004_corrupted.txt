@@ -1,0 +1,7 @@
+Invoice Number:
+Vendor:
+Currency: USD
+Notes: [OCR CORRUPTED SCAN - UNREADABLE TABLE REGION]
+Subtotal: $999.00
+Tax: $0.00
+Total: $125.00

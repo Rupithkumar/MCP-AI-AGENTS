@@ -1,0 +1,25 @@
+{
+  "invoice_number": "INV-2026-1005",
+  "vendor": "Midlands Data Hosting PLC",
+  "invoice_date": "2026-11-25",
+  "due_date": "2026-12-25",
+  "currency": "GBP",
+  "line_items": [
+    {
+      "description": "Dedicated Colocation Rack 42U",
+      "quantity": 1,
+      "unit_price": 1800.0,
+      "amount": 1800.0
+    },
+    {
+      "description": "Redundant 10Gbps Cross-Connect",
+      "quantity": 2,
+      "unit_price": 150.0,
+      "amount": 300.0
+    }
+  ],
+  "subtotal": 2100.0,
+  "tax_rate": 0.2,
+  "tax": 420.0,
+  "total": 2520.0
+}
